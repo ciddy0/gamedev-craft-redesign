@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GameDev Craft</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#library">Skip to skills</a>
+
+<header class="bar" id="bar"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M12.2 0H40l-4.2 9H19.2l-6 14h7.6l1.6-4h-5.2l3.6-8H36l-9.4 21H0z"/></svg>GameDev Craft</a>
+  <nav aria-label="Main"><a href="#library">Skills</a><a href="#install">Install</a><a href="#guide">Field guide</a></nav>
+  <a class="github" href="https://github.com/ndragun92/gamedev-craft"><i data-icon="github"></i><span>GitHub</span><i data-icon="star"></i>474<span class="sr"> stars</span></a>
+</div></header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="title">
+    <video id="reel" muted playsinline loop preload="metadata" poster="assets/video/poster.jpg" aria-label="Clips from five concept games">
+      <source src="assets/video/reel-720.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source src="assets/video/reel-1080.mp4" type="video/mp4">
+    </video>
+    <div class="wrap">
+      <h1 id="title">GameDev<br>Craft</h1>
+      <p>Game development skills for Codex and Claude&nbsp;Code, from first playable to polished release.</p>
+      <div class="actions"><a class="btn" href="#install">Install skills</a><a class="btn quiet" href="#library">Browse skills</a></div>
+    </div>
+    <button class="icon-btn" id="playpause" aria-label="Pause video"><i data-icon="pause"></i></button>
+  </section>
+
+  <section class="games" aria-labelledby="games-title"><div class="wrap">
+    <h2 id="games-title">Pick a genre.<br>There’s a skill for it.</h2>
+    <ul class="panels" id="panels"></ul>
+  </div></section>
+
+  <section class="library light" id="library" aria-labelledby="library-title"><div class="wrap">
+    <div class="head"><h2 id="library-title">Skills</h2>
+      <label class="field"><i data-icon="search"></i><span class="sr">Search skills</span><input id="search" type="search" placeholder="Search skills" autocomplete="off" spellcheck="false"><kbd>/</kbd></label></div>
+    <div class="tabs" id="filters" role="group" aria-label="Category"></div>
+    <div class="browse">
+      <div><ul class="skills" id="skills"></ul><div class="empty" id="empty" hidden><p>No skills match “<span id="term"></span>”.</p><button class="link" id="reset">Show all skills</button></div></div>
+      <dialog class="detail" id="detail" aria-labelledby="detail-name">
+        <div class="detail-art"><img id="detail-img" alt=""><button class="icon-btn" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+        <div class="detail-body">
+          <h3 id="detail-name"></h3><p id="detail-desc"></p>
+          <div class="tabs" role="group" aria-label="Agent"><button data-agent="codex">Codex</button><button data-agent="claude">Claude Code</button></div>
+          <div class="code"><code id="detail-prompt"></code><button data-copy="prompt"></button></div>
+          <div class="actions"><button class="btn" id="choose">Install skill</button><a class="link" id="file" href="#">View SKILL.md</a></div>
+        </div>
+      </dialog>
+    </div>
+    <p class="sr" id="status" role="status"></p>
+  </div></section>
+
+  <section class="install" id="install" aria-labelledby="install-title"><div class="wrap">
+    <div class="head"><h2 id="install-title">Install</h2>
+      <div class="choices"><div class="tabs" role="group" aria-label="Agent"><button data-agent="codex">Codex</button><button data-agent="claude">Claude Code</button></div>
+        <label class="field"><span class="sr">Skill</span><select id="pick"></select><i data-icon="caret"></i></label></div></div>
+    <ol class="steps">
+      <li><h3>Get the files</h3><p>Clone the repository or <a href="https://github.com/ndragun92/gamedev-craft/archive/refs/heads/main.zip">download the ZIP</a>.</p>
+        <div class="code"><code>git clone https://github.com/ndragun92/gamedev-craft.git</code><button data-copy="clone command"></button></div></li>
+      <li><h3>Add the skill to your game</h3><p>Run this in the downloaded folder with Python 3.12 or newer. Change <code>../my-game</code> to your game’s folder.</p>
+        <div class="code"><code id="installer"></code><button data-copy="install command"></button></div>
+        <p>Or copy <a id="folder" href="#"></a> into <code id="target"></code> yourself.</p></li>
+      <li><h3>Try it in <span id="client"></span></h3><p>Start a new session in your game project and paste this.</p>
+        <div class="code"><code id="prompt"></code><button data-copy="prompt"></button></div></li>
+    </ol>
+    <p class="note">Not sure what to expect? <a class="link" href="https://github.com/ndragun92/gamedev-craft/blob/main/docs/example-audit.md">View a sample audit</a></p>
+  </div></section>
+
+  <section class="team" id="director" aria-labelledby="team-title">
+    <div class="team-art" aria-hidden="true"><div><img src="assets/games/voltjack-plate.webp" alt="" loading="lazy"></div><div><img src="assets/games/cinderhalt-plate.webp" alt="" loading="lazy"></div><img src="assets/games/voltjack-hero.webp" alt="" loading="lazy"><img src="assets/games/cinderhalt-hero.webp" alt="" loading="lazy"></div>
+    <div class="wrap"><div>
+      <h2 id="team-title">One team,<br>two clients</h2>
+      <p>Have both? Let Claude direct while Codex handles the visuals. The director reviews each change and tests the combined build.</p>
+      <div class="actions"><a class="btn" href="#skill-director">Try Game director</a><a class="link" href="https://github.com/ndragun92/gamedev-craft/blob/main/docs/game-director.md">Read the workflow</a></div>
+    </div></div>
+  </section>
+
+  <section class="guide" id="guide" aria-labelledby="guide-title"><div class="wrap">
+    <div class="head"><h2 id="guide-title">Field guide</h2>
+      <div class="pager"><button class="icon-btn" id="prev" aria-label="Previous check"><i data-icon="left"></i></button><output id="number"></output><button class="icon-btn" id="next" aria-label="Next check"><i data-icon="right"></i></button></div></div>
+    <p class="check" id="check" aria-live="polite"></p>
+    <div class="actions"><a class="btn" id="explore" href="#"></a><a class="link" href="https://github.com/ndragun92/gamedev-craft/blob/main/docs/lessons.md">Read all 60 checks</a></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M12.2 0H40l-4.2 9H19.2l-6 14h7.6l1.6-4h-5.2l3.6-8H36l-9.4 21H0z"/></svg>GameDev Craft</a>
+  <ul><li><a href="https://nemanjadragun.com/">Built by Nemanja Dragun</a></li><li><a href="https://games.nemanjadragun.com/">Games made with it</a></li><li><a href="https://github.com/ndragun92/gamedev-craft/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="https://github.com/ndragun92/gamedev-craft/blob/main/LICENSE">MIT License</a></li></ul>
+  <small>Unofficial redesign of <a href="https://github.com/ndragun92/gamedev-craft">GameDev Craft</a>. The five games shown are concepts. Their art is AI-generated. Skill icons from <a href="https://game-icons.net">game-icons.net</a> by Lorc, Delapouite and contributors, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</small>
+</div></footer>
+
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
